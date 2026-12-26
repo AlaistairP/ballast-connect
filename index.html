@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Ballast</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 24px; text-align: center;
+         background: #000; color: #F2EFE9; font: 300 28px -apple-system, system-ui, sans-serif; }
+  a { background: #F2EFE9; color: #000; font-size: 17px; font-weight: 600; padding: 18px 32px;
+      border-radius: 99px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div>Going back to Ballast</div>
+<a id="back" href="ballast://todoist">Open Ballast</a>
+<script>
+  // Passes Todoist's reply to the app. Nothing is stored or sent anywhere else.
+  const app = "ballast://todoist" + location.search;
+  document.getElementById("back").href = app;
+  if (location.search) location.replace(app);
+</script>
+</body>
+</html>
